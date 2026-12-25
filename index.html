@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A little birthday magic, made just for you.">
+<meta name="theme-color" content="#fff5f8">
+<title>A Little Birthday Magic</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script><script src="script.js" defer></script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="shell">
+<header><a class="brand" href="#top"><span>✦</span> birthday magic</a><div class="tools"><button class="icon-btn" id="music" aria-pressed="false" title="Toggle music"><span id="musicIcon">♫</span><span class="tool-label">Music off</span></button><button class="icon-btn" id="edit" title="Personalize this wish">✎ <span class="tool-label">Personalize</span></button></div></header>
+<main id="top">
+<section class="hero" aria-labelledby="birthday-title">
+<div class="hero-copy"><span class="eyebrow"><span class="tiny-star">✧</span> A little birthday magic, just for you</span>
+<h1 id="birthday-title">Happy<br>Birthday,<br><em id="recipient">my world!</em></h1><p id="intro">Happy birthday to the girl who has my whole heart.</p>
+<a class="primary" href="#wish-section">Start the birthday magic <span>♡</span></a><button id="replayTop" class="subtle replay-top">Replay the surprise ↻</button>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="star star-c">✦</div><div class="moon"></div><div class="balloon b1"><i></i></div><div class="balloon b2"><i></i></div><div class="balloon b3"><i></i></div><div class="hero-teddy">🧸</div><div class="party-hat">🎉</div><div class="art-caption">All my love, for you</div></div>
+</section>
+
+<section class="section wish-section" id="wish-section">
+<div class="wish-card"><div class="wish-stars" aria-hidden="true">✦　✧　♡</div><span class="eyebrow">Close your eyes, sweetheart</span><h2>Your wish is on its way ✨</h2><p>Somewhere, a tiny star just said yes. Make a little wish and let the birthday magic begin.</p><button id="wishMade" class="primary">I made my wish <span>✧</span></button></div>
+</section>
+
+<section class="section cake-section" id="cake-section"><div class="section-head"><span class="eyebrow">Cake time</span><h2>Make the first cut ✨</h2><p id="cakeText">First, blow out the candles. Then swipe your finger from the top of the cake to the bottom to cut it.</p></div>
+<div class="cake-card">
+  <div class="cake-swipe-zone" id="cakeSwipeZone">
+    <div class="cake-visual" id="cake" role="img" aria-label="A two-tier pink birthday cake with five lit candles. After blowing out the candles, swipe down across the cake to cut it.">
+      <div class="candles"><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div></div>
+      <div class="tier top-tier"><div class="icing"></div><span>♡</span><span>♡</span><span>♡</span></div><div class="tier bottom-tier"><div class="icing"></div><span>✧</span><span>✧</span><span>✧</span><span>✧</span><span>✧</span></div><div class="plate"></div><div class="cut-line" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="gesture-hint" id="cakeGestureHelp">After the candles go out, swipe down across the cake with your finger.</p>
+  <div class="cake-actions"><button id="blow" class="primary">Blow out candles <span>✦</span></button><button id="cutCake" class="secondary" hidden>Cut the cake</button></div>
+  <p id="wishStatus" role="status" aria-live="polite"></p>
+  <button id="afterCake" class="primary" hidden>See your birthday surprise <span>♡</span></button>
+</div></section>
+
+<section class="section birthday-reveal" id="birthday-reveal" hidden>
+  <div class="birthday-banner"><div class="bunting" aria-hidden="true">🎀　✦　🎈　✧　🎀</div><span class="eyebrow">Look who's having a birthday!</span><div class="reveal-teddy" aria-hidden="true">🧸</div><h2>Happy Birthday,<br><em id="birthdayName">my world!</em> ✨</h2><p>Today is all about you, baby. I hope your day is as lovely and special as you are.</p><button id="moreSurprise" class="primary">There's more, my love <span>♡</span></button><div class="banner-confetti" aria-hidden="true">🎈　🌸　🎁　🌷</div></div>
+</section>
+
+<section class="section surprise-section" id="surprise" hidden>
+<div class="section-head"><span class="eyebrow">A little something ✦</span><h2>There's something for you.</h2><p>A tiny envelope, filled with a little piece of my heart.</p></div>
+<div class="envelope-stage" id="envelopeStage"><div class="envelope-wrap"><div class="envelope-bear" aria-hidden="true">🧸</div><div class="envelope-bunny" aria-hidden="true">🐰</div><div class="envelope" aria-hidden="true"><div class="envelope-paper"><span>For</span><strong id="envelopeName">my world</strong></div><div class="envelope-flap"></div><div class="envelope-heart">♡</div></div></div><button id="openEnvelope" class="primary">Open your surprise <span>♡</span></button></div>
+<div class="gift-stage" id="giftStage" hidden>
+<button id="gift" class="gift-button" aria-expanded="false" aria-controls="giftMessage"><span class="gift-graphic"><span class="gift-bow"><i></i><i></i></span><span class="gift-lid"></span><span class="gift-body"><span class="gift-ribbon"></span></span></span><span class="gift-label">Tap to unwrap</span></button>
+<div class="gift-message gift-reveal" id="giftMessage" hidden>
+  <div class="reveal-progress" aria-label="Surprise progress"><span class="active"></span><span></span><span></span></div>
+  <div class="reveal-panel" id="proposalPanel">
+    <div class="reveal-art proposal-art" role="img" aria-label="Anime couple: a boy kneels with a bouquet of red roses and an open ring box, proposing to his girlfriend."></div>
+    <h3>To my world, my soul,</h3>
+    <p>I love you so much, baby. I love you more than anything else in this world, more than words could ever express. You are my happiness, my peace, and my everything.</p>
+  </div>
+  <div class="reveal-panel" id="hugPanel" hidden>
+    <div class="reveal-art hug-art" role="img" aria-label="The same anime couple smiling and holding each other in a warm, loving hug."></div>
+    <h3>My favorite place is in your arms.</h3>
+    <p>A hug for the girl who feels like home. I love you, my world.</p>
+  </div>
+  <div class="reveal-panel" id="letterPanel" hidden>
+    <span class="heart">♡</span><h3 id="giftTitle">To my girl, my love, my world.</h3><p id="message"></p><span id="sender" class="signature"></span>
+  </div>
+  <div class="reveal-actions"><button class="primary" id="nextGift">One more surprise <span>♡</span></button><button class="subtle" id="prevGift" hidden>Previous surprise</button><button class="subtle" id="closeGift">Wrap it again</button></div>
+</div>
+</div>
+</section>
+
+<section class="section memories" id="memories"><div class="section-head"><span class="eyebrow">One little memory</span><h2>A photo I want to keep close.</h2><p>One picture, one precious memory, and a million feelings.</p></div><div class="photos" id="photos"></div></section>
+<footer><span class="footer-heart">♡</span><h2>I love you, my world.</h2><p>Today, tomorrow, and every day after. Happy birthday, my love.</p><button id="replay" class="subtle">Replay the surprise ↻</button></footer>
+</main></div>
+<dialog id="editor"><form id="editorForm"><div class="dialog-head"><div><span class="eyebrow">Make it yours</span><h2>Personalize your card</h2></div><button type="button" class="icon-btn" id="closeEditor" aria-label="Close editor">×</button></div><label>Birthday person's name<input name="name" required maxlength="65"></label><label>Opening note<textarea name="intro" rows="2" maxlength="300"></textarea></label><label>Gift heading<input name="giftTitle" maxlength="100"></label><label>Birthday message<textarea name="message" rows="4" maxlength="1500"></textarea></label><label>Signed by<input name="sender" maxlength="100"></label><h3>One special photo</h3><p class="help">Add one image by URL or upload it here. Local uploads stay on this device; use a hosted HTTPS photo URL if you want it to appear in a shared link.</p><div id="photoFields"></div><div class="dialog-actions"><button type="submit" class="primary">Save changes</button><button type="button" class="secondary" id="copyLink">Copy personalized link</button><button type="button" class="secondary" id="downloadConfig">Download settings</button><p id="editorStatus" role="status"></p></div></form></dialog>
+</body></html>
